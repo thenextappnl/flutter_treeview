@@ -1,6 +1,5 @@
 import 'dart:convert';
 import 'dart:math';
-import 'dart:ui';
 
 import 'package:flutter/material.dart';
 
@@ -24,6 +23,11 @@ class Utilities {
 
   static const Color BLACK = Color.fromARGB(255, 0, 0, 0);
   static const Color WHITE = Color.fromARGB(255, 255, 255, 255);
+
+  /// Computes a shade-50-like color for accent palettes that only define
+  /// shades 100/200/400/700, by blending shade100 30% toward white.
+  static Color _accentShade50(Color shade100) =>
+      Color.lerp(shade100, Colors.white, 0.3)!;
 
   static Color getColor(String value) {
     String colorValue = value;
@@ -70,6 +74,8 @@ class Utilities {
           return Colors.white;
         case 'amber':
           return Colors.amber;
+        case 'amber50':
+          return Colors.amber.shade50;
         case 'amber100':
           return Colors.amber.shade100;
         case 'amber200':
@@ -91,7 +97,7 @@ class Utilities {
         case 'amberAccent':
           return Colors.amberAccent;
         case 'amberAccent50':
-          return Colors.amberAccent.shade50;
+          return _accentShade50(Colors.amberAccent.shade100);
         case 'amberAccent100':
           return Colors.amberAccent.shade100;
         case 'amberAccent200':
@@ -102,6 +108,8 @@ class Utilities {
           return Colors.amberAccent.shade700;
         case 'blue':
           return Colors.blue;
+        case 'blue50':
+          return Colors.blue.shade50;
         case 'blue100':
           return Colors.blue.shade100;
         case 'blue200':
@@ -123,7 +131,7 @@ class Utilities {
         case 'blueAccent':
           return Colors.blueAccent;
         case 'blueAccent50':
-          return Colors.blueAccent.shade50;
+          return _accentShade50(Colors.blueAccent.shade100);
         case 'blueAccent100':
           return Colors.blueAccent.shade100;
         case 'blueAccent200':
@@ -134,6 +142,8 @@ class Utilities {
           return Colors.blueAccent.shade700;
         case 'blueGrey':
           return Colors.blueGrey;
+        case 'blueGrey50':
+          return Colors.blueGrey.shade50;
         case 'blueGrey100':
           return Colors.blueGrey.shade100;
         case 'blueGrey200':
@@ -154,6 +164,8 @@ class Utilities {
           return Colors.blueGrey.shade900;
         case 'brown':
           return Colors.brown;
+        case 'brown50':
+          return Colors.brown.shade50;
         case 'brown100':
           return Colors.brown.shade100;
         case 'brown200':
@@ -174,6 +186,8 @@ class Utilities {
           return Colors.brown.shade900;
         case 'cyan':
           return Colors.cyan;
+        case 'cyan50':
+          return Colors.cyan.shade50;
         case 'cyan100':
           return Colors.cyan.shade100;
         case 'cyan200':
@@ -195,7 +209,7 @@ class Utilities {
         case 'cyanAccent':
           return Colors.cyanAccent;
         case 'cyanAccent50':
-          return Colors.cyanAccent.shade50;
+          return _accentShade50(Colors.cyanAccent.shade100);
         case 'cyanAccent100':
           return Colors.cyanAccent.shade100;
         case 'cyanAccent200':
@@ -206,6 +220,8 @@ class Utilities {
           return Colors.cyanAccent.shade700;
         case 'deepOrange':
           return Colors.deepOrange;
+        case 'deepOrange50':
+          return Colors.deepOrange.shade50;
         case 'deepOrange100':
           return Colors.deepOrange.shade100;
         case 'deepOrange200':
@@ -227,7 +243,7 @@ class Utilities {
         case 'deepOrangeAccent':
           return Colors.deepOrangeAccent;
         case 'deepOrangeAccent50':
-          return Colors.deepOrangeAccent.shade50;
+          return _accentShade50(Colors.deepOrangeAccent.shade100);
         case 'deepOrangeAccent100':
           return Colors.deepOrangeAccent.shade100;
         case 'deepOrangeAccent200':
@@ -238,6 +254,8 @@ class Utilities {
           return Colors.deepOrangeAccent.shade700;
         case 'deepPurple':
           return Colors.deepPurple;
+        case 'deepPurple50':
+          return Colors.deepPurple.shade50;
         case 'deepPurple100':
           return Colors.deepPurple.shade100;
         case 'deepPurple200':
@@ -259,7 +277,7 @@ class Utilities {
         case 'deepPurpleAccent':
           return Colors.deepPurpleAccent;
         case 'deepPurpleAccent50':
-          return Colors.deepPurpleAccent.shade50;
+          return _accentShade50(Colors.deepPurpleAccent.shade100);
         case 'deepPurpleAccent100':
           return Colors.deepPurpleAccent.shade100;
         case 'deepPurpleAccent200':
@@ -270,6 +288,8 @@ class Utilities {
           return Colors.deepPurpleAccent.shade700;
         case 'green':
           return Colors.green;
+        case 'green50':
+          return Colors.green.shade50;
         case 'green100':
           return Colors.green.shade100;
         case 'green200':
@@ -291,7 +311,7 @@ class Utilities {
         case 'greenAccent':
           return Colors.greenAccent;
         case 'greenAccent50':
-          return Colors.greenAccent.shade50;
+          return _accentShade50(Colors.greenAccent.shade100);
         case 'greenAccent100':
           return Colors.greenAccent.shade100;
         case 'greenAccent200':
@@ -302,6 +322,8 @@ class Utilities {
           return Colors.greenAccent.shade700;
         case 'grey':
           return Colors.grey;
+        case 'grey50':
+          return Colors.grey.shade50;
         case 'grey100':
           return Colors.grey.shade100;
         case 'grey200':
@@ -322,6 +344,8 @@ class Utilities {
           return Colors.grey.shade900;
         case 'indigo':
           return Colors.indigo;
+        case 'indigo50':
+          return Colors.indigo.shade50;
         case 'indigo100':
           return Colors.indigo.shade100;
         case 'indigo200':
@@ -343,7 +367,7 @@ class Utilities {
         case 'indigoAccent':
           return Colors.indigoAccent;
         case 'indigoAccent50':
-          return Colors.indigoAccent.shade50;
+          return _accentShade50(Colors.indigoAccent.shade100);
         case 'indigoAccent100':
           return Colors.indigoAccent.shade100;
         case 'indigoAccent200':
@@ -354,6 +378,8 @@ class Utilities {
           return Colors.indigoAccent.shade700;
         case 'lightBlue':
           return Colors.lightBlue;
+        case 'lightBlue50':
+          return Colors.lightBlue.shade50;
         case 'lightBlue100':
           return Colors.lightBlue.shade100;
         case 'lightBlue200':
@@ -375,7 +401,7 @@ class Utilities {
         case 'lightBlueAccent':
           return Colors.lightBlueAccent;
         case 'lightBlueAccent50':
-          return Colors.lightBlueAccent.shade50;
+          return _accentShade50(Colors.lightBlueAccent.shade100);
         case 'lightBlueAccent100':
           return Colors.lightBlueAccent.shade100;
         case 'lightBlueAccent200':
@@ -386,6 +412,8 @@ class Utilities {
           return Colors.lightBlueAccent.shade700;
         case 'lightGreen':
           return Colors.lightGreen;
+        case 'lightGreen50':
+          return Colors.lightGreen.shade50;
         case 'lightGreen100':
           return Colors.lightGreen.shade100;
         case 'lightGreen200':
@@ -407,7 +435,7 @@ class Utilities {
         case 'lightGreenAccent':
           return Colors.lightGreenAccent;
         case 'lightGreenAccent50':
-          return Colors.lightGreenAccent.shade50;
+          return _accentShade50(Colors.lightGreenAccent.shade100);
         case 'lightGreenAccent100':
           return Colors.lightGreenAccent.shade100;
         case 'lightGreenAccent200':
@@ -418,6 +446,8 @@ class Utilities {
           return Colors.lightGreenAccent.shade700;
         case 'lime':
           return Colors.lime;
+        case 'lime50':
+          return Colors.lime.shade50;
         case 'lime100':
           return Colors.lime.shade100;
         case 'lime200':
@@ -439,7 +469,7 @@ class Utilities {
         case 'limeAccent':
           return Colors.limeAccent;
         case 'limeAccent50':
-          return Colors.limeAccent.shade50;
+          return _accentShade50(Colors.limeAccent.shade100);
         case 'limeAccent100':
           return Colors.limeAccent.shade100;
         case 'limeAccent200':
@@ -450,6 +480,8 @@ class Utilities {
           return Colors.limeAccent.shade700;
         case 'orange':
           return Colors.orange;
+        case 'orange50':
+          return Colors.orange.shade50;
         case 'orange100':
           return Colors.orange.shade100;
         case 'orange200':
@@ -471,7 +503,7 @@ class Utilities {
         case 'orangeAccent':
           return Colors.orangeAccent;
         case 'orangeAccent50':
-          return Colors.orangeAccent.shade50;
+          return _accentShade50(Colors.orangeAccent.shade100);
         case 'orangeAccent100':
           return Colors.orangeAccent.shade100;
         case 'orangeAccent200':
@@ -482,6 +514,8 @@ class Utilities {
           return Colors.orangeAccent.shade700;
         case 'pink':
           return Colors.pink;
+        case 'pink50':
+          return Colors.pink.shade50;
         case 'pink100':
           return Colors.pink.shade100;
         case 'pink200':
@@ -503,7 +537,7 @@ class Utilities {
         case 'pinkAccent':
           return Colors.pinkAccent;
         case 'pinkAccent50':
-          return Colors.pinkAccent.shade50;
+          return _accentShade50(Colors.pinkAccent.shade100);
         case 'pinkAccent100':
           return Colors.pinkAccent.shade100;
         case 'pinkAccent200':
@@ -514,6 +548,8 @@ class Utilities {
           return Colors.pinkAccent.shade700;
         case 'purple':
           return Colors.purple;
+        case 'purple50':
+          return Colors.purple.shade50;
         case 'purple100':
           return Colors.purple.shade100;
         case 'purple200':
@@ -535,7 +571,7 @@ class Utilities {
         case 'purpleAccent':
           return Colors.purpleAccent;
         case 'purpleAccent50':
-          return Colors.purpleAccent.shade50;
+          return _accentShade50(Colors.purpleAccent.shade100);
         case 'purpleAccent100':
           return Colors.purpleAccent.shade100;
         case 'purpleAccent200':
@@ -546,6 +582,8 @@ class Utilities {
           return Colors.purpleAccent.shade700;
         case 'red':
           return Colors.red;
+        case 'red50':
+          return Colors.red.shade50;
         case 'red100':
           return Colors.red.shade100;
         case 'red200':
@@ -567,7 +605,7 @@ class Utilities {
         case 'redAccent':
           return Colors.redAccent;
         case 'redAccent50':
-          return Colors.redAccent.shade50;
+          return _accentShade50(Colors.redAccent.shade100);
         case 'redAccent100':
           return Colors.redAccent.shade100;
         case 'redAccent200':
@@ -578,6 +616,8 @@ class Utilities {
           return Colors.redAccent.shade700;
         case 'teal':
           return Colors.teal;
+        case 'teal50':
+          return Colors.teal.shade50;
         case 'teal100':
           return Colors.teal.shade100;
         case 'teal200':
@@ -599,7 +639,7 @@ class Utilities {
         case 'tealAccent':
           return Colors.tealAccent;
         case 'tealAccent50':
-          return Colors.tealAccent.shade50;
+          return _accentShade50(Colors.tealAccent.shade100);
         case 'tealAccent100':
           return Colors.tealAccent.shade100;
         case 'tealAccent200':
@@ -610,6 +650,8 @@ class Utilities {
           return Colors.tealAccent.shade700;
         case 'yellow':
           return Colors.yellow;
+        case 'yellow50':
+          return Colors.yellow.shade50;
         case 'yellow100':
           return Colors.yellow.shade100;
         case 'yellow200':
@@ -631,7 +673,7 @@ class Utilities {
         case 'yellowAccent':
           return Colors.yellowAccent;
         case 'yellowAccent50':
-          return Colors.yellowAccent.shade50;
+          return _accentShade50(Colors.yellowAccent.shade100);
         case 'yellowAccent100':
           return Colors.yellowAccent.shade100;
         case 'yellowAccent200':
@@ -648,7 +690,7 @@ class Utilities {
   }
 
   static String toRGBA(Color color) {
-    return 'rgba(${color.red},${color.green},${color.blue},${color.alpha / 255})';
+    return 'rgba(${(color.r * 255.0).round().clamp(0, 255)},${(color.g * 255.0).round().clamp(0, 255)},${(color.b * 255.0).round().clamp(0, 255)},${(color.a * 255.0).round().clamp(0, 255) / 255})';
   }
 
   static Color textColor(Color color) {
